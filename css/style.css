@@ -311,34 +311,51 @@ h1, h2, h3, h4 {
 }
 
 .hero-title {
+  max-width: 18ch;
   margin-top: 1.5rem;
-  font-size: clamp(2.9rem, 7.4vw, 5.6rem);
+  font-size: clamp(2.35rem, 4.6vw, 3.9rem);
   font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.045em;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
 }
-
-.hero-role {
-  margin-top: 1.1rem;
-  font-size: clamp(1.1rem, 2vw, 1.4rem);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-.hero-role .sep { color: var(--border-strong); margin-inline: 0.35rem; }
 
 .hero-intro {
-  max-width: 36rem;
-  margin-top: 1.4rem;
-  font-size: 1.075rem;
+  max-width: 34rem;
+  margin-top: 1.5rem;
+  font-size: clamp(1.05rem, 1.6vw, 1.175rem);
+  color: var(--muted);
+}
+.hero-intro strong { font-weight: 600; color: var(--text); }
+
+/* Two audience paths: clients (primary) and recruiters (secondary) */
+.hero-paths {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 1rem;
+  margin-top: 2.25rem;
+}
+
+.hero-path-label {
+  margin-bottom: 0.6rem;
+  font-size: 0.85rem;
   color: var(--muted);
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 2.25rem;
+.hero-work-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.5rem;
+  padding-block: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--border-strong);
+  transition: border-color var(--t-fast) ease;
 }
+.hero-work-link .icon { transition: transform var(--t-fast) ease; }
+.hero-work-link:hover { border-bottom-color: var(--text); }
+.hero-work-link:hover .icon { transform: translateX(2px); }
 
 .hero-tech {
   margin-top: 3rem;
@@ -1174,7 +1191,8 @@ h1, h2, h3, h4 {
   .nav-cta-mobile { display: inline-flex; min-height: 52px; font-size: 1rem; }
 
   .hero-grid { grid-template-columns: 1fr; }
-  .hero-visual { justify-self: start; max-width: 380px; order: -1; }
+  /* Headline and CTAs come first on smaller screens; the portrait follows */
+  .hero-visual { justify-self: start; max-width: 380px; }
   .portrait-card { left: auto; right: -0.75rem; bottom: 1.25rem; }
 
   .about-grid,
@@ -1197,10 +1215,8 @@ h1, h2, h3, h4 {
   .hero-visual { max-width: 320px; }
   .hero-kicker { font-size: 0.8rem; }
   .kicker-extra { display: none; }
-  .hero-actions .btn { flex: 1 1 auto; }
-  .hero-role .sep { display: none; }
-  .hero-role .role-part { display: block; }
-  .hero-role .role-part + .role-part { color: var(--muted); }
+  .hero-paths { flex-direction: column; align-items: stretch; }
+  .hero-path .btn { width: 100%; }
 
   .skills-grid,
   .services-grid,
@@ -1236,7 +1252,8 @@ h1, h2, h3, h4 {
 @media print {
   .site-header,
   .contact-form-wrap,
-  .hero-actions { display: none; }
+  .hero-paths,
+  .hero-work-link { display: none; }
   .js .reveal { opacity: 1; transform: none; }
   .section-alt { background: none; }
 }

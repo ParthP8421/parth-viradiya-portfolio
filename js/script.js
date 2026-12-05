@@ -198,6 +198,26 @@
     });
   }
 
+  /* ---------- Hero CTA: prefill the inquiry type in the contact form ---------- */
+  function initInquiryPrefill() {
+    var subject = document.getElementById('cf-subject');
+    if (!subject) return;
+
+    document.querySelectorAll('a[data-inquiry]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        // Only fill an empty subject, or one this script filled earlier.
+        if (!subject.value.trim() || subject.dataset.prefilled === 'true') {
+          subject.value = link.getAttribute('data-inquiry');
+          subject.dataset.prefilled = 'true';
+        }
+      });
+    });
+
+    subject.addEventListener('input', function () {
+      subject.dataset.prefilled = 'false';
+    });
+  }
+
   /* ---------- Footer year ---------- */
   function initYear() {
     var el = document.getElementById('year');
@@ -210,6 +230,7 @@
     initScrollSpy();
     initReveal();
     initContactForm();
+    initInquiryPrefill();
     initYear();
   });
 })();
